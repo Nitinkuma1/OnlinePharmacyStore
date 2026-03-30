@@ -1,0 +1,15 @@
+com\example\identityservice\security\JwtAuthenticationFilter.class
+com\example\identityservice\security\SecurityConfig.class
+com\example\identityservice\service\AuthService.class
+com\example\identityservice\repo\UserRepository.class
+com\example\identityservice\entity\User.class
+com\example\identityservice\config\SwaggerConfig.class
+com\example\identityservice\exception\ApiErrorResponse.class
+com\example\identityservice\dto\LoginRequest.class
+com\example\identityservice\dto\AuthResponse.class
+com\example\identityservice\entity\User$UserStatus.class
+com\example\identityservice\dto\SignupRequest.class
+com\example\identityservice\security\JwtUtil.class
+com\example\identityservice\exception\GlobalExceptionHandler.class
+com\example\identityservice\controller\AuthController.class
+com\example\identityservice\IdentityServiceApplication.class

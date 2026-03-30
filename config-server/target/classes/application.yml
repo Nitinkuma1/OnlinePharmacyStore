@@ -1,0 +1,30 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+  profiles:
+    active: native # Using native profile to read from local file system instead of Git
+  cloud:
+    config:
+      server:
+        native:
+          search-locations: file:///C:/Users/nitin/eclipse-workspace/Online-Pharmacy/config-repo
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: 'http://localhost:8761/eureka/'
+  instance:
+    hostname: localhost
+    prefer-ip-address: false
+    instance-id: localhost:configserver:${server.port}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

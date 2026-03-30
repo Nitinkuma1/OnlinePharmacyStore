@@ -1,0 +1,64 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+
+      routes:
+        # =========================
+        # BUSINESS ROUTES
+        # =========================
+        - id: identity-route
+          uri: lb://identity-service
+          predicates:
+            - Path=/api/auth/**
+
+        - id: catalog-route
+          uri: lb://catalog-prescription-service
+          predicates:
+            - Path=/api/catalog/**
+
+        - id: orders-route
+          uri: lb://orders-delivery-service
+          predicates:
+            - Path=/api/orders/**
+
+        - id: admin-route
+          uri: lb://admin-reporting-service
+          predicates:
+            - Path=/api/admin/**
+
+# =========================
+# SWAGGER CONFIG (AGGREGATION)
+# =========================
+springdoc:
+  api-docs:
+    enabled: true
+
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    use-root-path: true
+
+    urls:
+      - name: Identity Service
+        url: /api/auth/v3/api-docs
+
+      - name: Catalog & Prescription Service
+        url: /api/catalog/v3/api-docs
+
+      - name: Orders & Delivery Service
+        url: /api/orders/v3/api-docs
+
+      - name: Admin & Reporting Service
+        url: /api/admin/v3/api-docs

@@ -1,0 +1,72 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+      routes:
+        - id: identity-route
+          uri: 'lb://identity-service'
+          predicates:
+            - Path=/api/auth/**
+        - id: catalog-route
+          uri: 'lb://catalog-prescription-service'
+          predicates:
+            - Path=/api/catalog/**
+        - id: orders-route
+          uri: 'lb://orders-delivery-service'
+          predicates:
+            - Path=/api/orders/**
+        - id: admin-route
+          uri: 'lb://admin-reporting-service'
+          predicates:
+            - Path=/api/admin/**
+
+        # Swagger API docs routes
+        - id: identity-api-docs
+          uri: 'lb://identity-service'
+          predicates:
+            - Path=/identity/v3/api-docs/**
+          filters:
+            - StripPrefix=1
+        - id: catalog-api-docs
+          uri: 'lb://catalog-prescription-service'
+          predicates:
+            - Path=/catalog/v3/api-docs/**
+          filters:
+            - StripPrefix=1
+        - id: orders-api-docs
+          uri: 'lb://orders-delivery-service'
+          predicates:
+            - Path=/orders/v3/api-docs/**
+          filters:
+            - StripPrefix=1
+        - id: admin-api-docs
+          uri: 'lb://admin-reporting-service'
+          predicates:
+            - Path=/admin/v3/api-docs/**
+          filters:
+            - StripPrefix=1
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    use-root-path: true
+    urls:
+      - name: Identity Service
+        url: /identity/v3/api-docs
+      - name: Catalog & Prescription Service
+        url: /catalog/v3/api-docs
+      - name: Orders & Delivery Service
+        url: /orders/v3/api-docs
+      - name: Admin & Reporting Service
+        url: /admin/v3/api-docs

@@ -1,0 +1,60 @@
+package com.example.catalogservice.controller;
+
+import com.example.catalogservice.entity.Prescription;
+import com.example.catalogservice.service.PrescriptionService;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/catalog")
+public class PrescriptionUploadController {
+
+	private final PrescriptionService prescriptionService;
+
+	public PrescriptionUploadController(PrescriptionService prescriptionService) {
+		this.prescriptionService = prescriptionService;
+	}
+
+	@PostMapping("/prescriptions/upload")
+	@ResponseStatus(HttpStatus.ACCEPTED)
+	public PrescriptionUploadResponse upload(@RequestParam("file") MultipartFile file) {
+		Prescription saved = prescriptionService.uploadPrescription(file);
+		return PrescriptionUploadResponse.from(saved);
+	}
+	@ExceptionHandler(IllegalArgumentException.class)
+	@ResponseStatus(HttpStatus.BAD_REQUEST)
+	public String onIllegalArgument(IllegalArgumentException ex) {
+		return ex.getMessage();
+	}
+
+	public record PrescriptionUploadResponse(
+			Long id,
+			String fileName,
+			long sizeBytes,
+			String contentType,
+			String status,
+			LocalDateTime uploadedAt
+	) {
+		public static PrescriptionUploadResponse from(Prescription p) {
+			return new PrescriptionUploadResponse(
+					p.getId(),
+					p.getFileName(),
+					p.getSizeBytes(),
+					p.getContentType(),
+					p.getStatus(),
+					p.getUploadedAt()
+			);
+		}
+	}
+}

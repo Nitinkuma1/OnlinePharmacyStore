@@ -1,0 +1,103 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            
+      routes:
+        - id: identity-route
+          uri: 'lb://identity-service'
+          predicates:
+            - Path=/api/auth/**
+
+        - id: catalog-route
+          uri: 'lb://catalog-prescription-service'
+          predicates:
+            - Path=/api/catalog/**
+
+        - id: orders-route
+          uri: 'lb://orders-delivery-service'
+          predicates:
+            - Path=/api/orders/**
+
+        - id: admin-route
+          uri: 'lb://admin-reporting-service'
+          predicates:
+            - Path=/api/admin/**
+
+        # Swagger dedicated routes using robust proxy mappings
+        - id: identity-swagger
+          uri: 'lb://identity-service'
+          predicates:
+            - Path=/v3/api-docs/identity
+          filters:
+            - RewritePath=/v3/api-docs/identity, /v3/api-docs
+
+        - id: catalog-swagger
+          uri: 'lb://catalog-prescription-service'
+          predicates:
+            - Path=/v3/api-docs/catalog
+          filters:
+            - RewritePath=/v3/api-docs/catalog, /v3/api-docs
+
+        - id: orders-swagger
+          uri: 'lb://orders-delivery-service'
+          predicates:
+            - Path=/v3/api-docs/orders
+          filters:
+            - RewritePath=/v3/api-docs/orders, /v3/api-docs
+
+        - id: admin-swagger
+          uri: 'lb://admin-reporting-service'
+          predicates:
+            - Path=/v3/api-docs/admin
+          filters:
+            - RewritePath=/v3/api-docs/admin, /v3/api-docs
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+    path: /webjars/swagger-ui.html
+    use-root-path: true
+    urls:
+      - name: Identity Service
+        url: /v3/api-docs/identity
+      - name: Catalog & Prescription Service
+        url: /v3/api-docs/catalog
+      - name: Orders & Delivery Service
+        url: /v3/api-docs/orders
+      - name: Admin & Reporting Service
+        url: /v3/api-docs/admin
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+  endpoint:
+    health:
+      show-details: always
+    gateway:
+      enabled: true
+  tracing:
+    sampling:
+      probability: 1
+  zipkin:
+    tracing:
+      endpoint: 'http://localhost:9411/api/v2/spans'

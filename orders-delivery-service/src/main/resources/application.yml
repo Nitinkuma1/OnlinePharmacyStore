@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: orders-delivery-service
+  config:
+    import: "optional:configserver:http://localhost:8888"
+
+server:
+  forward-headers-strategy: framework

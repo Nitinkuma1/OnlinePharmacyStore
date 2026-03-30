@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="java.lang.Class">
+		<item key="replaceBarOpen" value="false"/>
+		<list key="findhistory">
+			<item value="jwtutil"/>
+			<item value="zip"/>
+			<item value="zipkin"/>
+			<item value="findby"/>
+			<item value="ROLE_USER"/>
+		</list>
+	</section>
+</section>

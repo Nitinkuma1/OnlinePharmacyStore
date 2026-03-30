@@ -1,0 +1,35 @@
+jwt:
+  secret: CHANGE_ME_SUPER_SECRET
+  issuer: order-service
+
+server:
+  forward-headers-strategy: framework
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  tracing:
+    sampling:
+      probability: 1.0
+    export:
+      zipkin:
+        endpoint: "http://localhost:9411/api/v2/spans"
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: 'http://localhost:8761/eureka/'
+  instance:
+    hostname: localhost
+    prefer-ip-address: false
+    instance-id: localhost:${server.port}
